@@ -1,0 +1,223 @@
+{
+	"configurations" : 
+	[
+		{
+			"abstractTargets" : 
+			[
+				{
+					"directoryIndex" : 1,
+					"id" : "SDL3::Headers::@e17dcb4e28158375c849",
+					"jsonFile" : "target-SDL3__Headers-Debug-ab978f390ac08eaf3f85.json",
+					"name" : "SDL3::Headers",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "SDL3::SDL3-shared::@e17dcb4e28158375c849",
+					"jsonFile" : "target-SDL3__SDL3-shared-Debug-6aba867eeda718ab3c3d.json",
+					"name" : "SDL3::SDL3-shared",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "SDL3::SDL3-static::@e17dcb4e28158375c849",
+					"jsonFile" : "target-SDL3__SDL3-static-Debug-24bb963f4084e3c3be3d.json",
+					"name" : "SDL3::SDL3-static",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "SDL3::SDL3_test::@e17dcb4e28158375c849",
+					"jsonFile" : "target-SDL3__SDL3_test-Debug-1928d3180ec761df36b5.json",
+					"name" : "SDL3::SDL3_test",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "Vulkan::Headers::@e17dcb4e28158375c849",
+					"jsonFile" : "target-Vulkan__Headers-Debug-9420c7b98cf93501dba1.json",
+					"name" : "Vulkan::Headers",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "Vulkan::Vulkan::@e17dcb4e28158375c849",
+					"jsonFile" : "target-Vulkan__Vulkan-Debug-d722b97ffd5590cbf5af.json",
+					"name" : "Vulkan::Vulkan",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "Vulkan::glslangValidator::@e17dcb4e28158375c849",
+					"jsonFile" : "target-Vulkan__glslangValidator-Debug-94e6f4274d653e8bdd31.json",
+					"name" : "Vulkan::glslangValidator",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "Vulkan::glslc::@e17dcb4e28158375c849",
+					"jsonFile" : "target-Vulkan__glslc-Debug-cbc0a78ff0055b61d5c5.json",
+					"name" : "Vulkan::glslc",
+					"projectIndex" : 0
+				}
+			],
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1,
+						4
+					],
+					"jsonFile" : "directory-.-Debug-f040eec181a89de70dbe.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.24"
+					},
+					"projectIndex" : 0,
+					"source" : "."
+				},
+				{
+					"abstractTargetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7
+					],
+					"build" : "backend",
+					"childIndexes" : 
+					[
+						2,
+						3
+					],
+					"jsonFile" : "directory-backend-Debug-75d4eb426072b4d9af8e.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.24"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "backend"
+				},
+				{
+					"build" : "backend/rhi",
+					"jsonFile" : "directory-backend.rhi-Debug-9e4d6155e77961b0674c.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.24"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 0,
+					"source" : "backend/rhi",
+					"targetIndexes" : 
+					[
+						0
+					]
+				},
+				{
+					"build" : "backend/vulkan",
+					"jsonFile" : "directory-backend.vulkan-Debug-fe1b4d83df25ce1222ed.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.24"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 0,
+					"source" : "backend/vulkan",
+					"targetIndexes" : 
+					[
+						2
+					]
+				},
+				{
+					"build" : "sandbox",
+					"jsonFile" : "directory-sandbox-Debug-acae8701607e4f1bc898.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.24"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "sandbox",
+					"targetIndexes" : 
+					[
+						1
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"abstractTargetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7
+					],
+					"directoryIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4
+					],
+					"name" : "Gensou3D",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 2,
+					"id" : "Gensou3D_RHI::@f28bf40166b7d32b4b99",
+					"jsonFile" : "target-Gensou3D_RHI-Debug-64cc95bc0c9e0eb5f8e4.json",
+					"name" : "Gensou3D_RHI",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 4,
+					"id" : "Gensou3D_Sandbox::@e49c0a52b1bf699b6c68",
+					"jsonFile" : "target-Gensou3D_Sandbox-Debug-689dd44e8ad4cf81abca.json",
+					"name" : "Gensou3D_Sandbox",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "Gensou3D_Vulkan::@6f262cba709aecff43db",
+					"jsonFile" : "target-Gensou3D_Vulkan-Debug-9deeda13b8d84c97a5a5.json",
+					"name" : "Gensou3D_Vulkan",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "C:/Users/archi/OneDrive/Desktop/Gensou3D/build/ucrt64-debug",
+		"source" : "C:/Users/archi/OneDrive/Desktop/Gensou3D"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	}
+}

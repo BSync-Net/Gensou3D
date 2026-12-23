@@ -1,0 +1,11 @@
+# ninja log v7
+59	262	8197456784687568	backend/rhi/CMakeFiles/Gensou3D_RHI.dir/src/RHI.cpp.obj	7087aa6b4929f8d4
+49	2148	8197456784581216	backend/vulkan/CMakeFiles/Gensou3D_Vulkan.dir/src/VulkanInstance.cpp.obj	f276c64fdaa046d2
+11	2238	8197456784149738	backend/vulkan/CMakeFiles/Gensou3D_Vulkan.dir/src/VulkanDevice.cpp.obj	6d0722b97752cc13
+31	2272	8197456784390903	backend/vulkan/CMakeFiles/Gensou3D_Vulkan.dir/src/dev/DebugMessage.cpp.obj	406a63f09fbc239c
+68	2447	8197456784768450	sandbox/CMakeFiles/Gensou3D_Sandbox.dir/src/main.cpp.obj	417c173deeafa99b
+22	2506	8197456784260206	backend/vulkan/CMakeFiles/Gensou3D_Vulkan.dir/src/dev/VulkanValidation.cpp.obj	2e772f0b1838568c
+39	2832	8197456784481090	backend/vulkan/CMakeFiles/Gensou3D_Vulkan.dir/src/VulkanRHI.cpp.obj	8b113ac8cc8300e
+2832	3053	8197456812400795	backend/vulkan/libGensou3D_Vulkan.a	34b197c1f7163565
+3053	3218	8197456814625062	backend/rhi/libGensou3D_RHI.a	f6456c3be0f498bf
+3218	3483	8197456816275161	sandbox/Gensou3D_Sandbox.exe	8d185d2a5bfc7dd1

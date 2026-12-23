@@ -1,0 +1,64 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 24,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "ucrt64-base",
+      "hidden": true,
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "C:/msys64/ucrt64/bin/gcc.exe",
+        "CMAKE_CXX_COMPILER": "C:/msys64/ucrt64/bin/g++.exe",
+        "CMAKE_MAKE_PROGRAM": "C:/msys64/ucrt64/bin/ninja.exe",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "SDL3_DIR": "C:/msys64/ucrt64/lib/cmake/SDL3",
+        "Vulkan_INCLUDE_DIR": "C:/VulkanSDK/1.4.370.0/Include",
+        "Vulkan_LIBRARY": "C:/msys64/ucrt64/lib/libvulkan-1.dll.a"
+      },
+      "environment": {
+        "VULKAN_SDK": "C:/VulkanSDK/1.4.370.0",
+        "PATH": "C:/msys64/ucrt64/bin;$penv{PATH}"
+      }
+    },
+    {
+      "name": "ucrt64-debug",
+      "displayName": "Gensou3D - UCRT64 Debug",
+      "inherits": "ucrt64-base",
+      "binaryDir": "${sourceDir}/build/ucrt64-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "intelliSenseMode": "linux-gcc-x64",
+          "intelliSenseOptions": {
+            "useCompilerDefaults": true
+          }
+        }
+      }
+    },
+    {
+      "name": "ucrt64-release",
+      "displayName": "Gensou3D - UCRT64 Release",
+      "inherits": "ucrt64-base",
+      "binaryDir": "${sourceDir}/build/ucrt64-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "ucrt64-debug",
+      "configurePreset": "ucrt64-debug"
+    },
+    {
+      "name": "ucrt64-release",
+      "configurePreset": "ucrt64-release"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/archi/OneDrive/Desktop/Gensou3D/build/ucrt64-debug/cmake_install.cmake",
+		"C:/Users/archi/OneDrive/Desktop/Gensou3D/build/ucrt64-debug/backend/cmake_install.cmake",
+		"C:/Users/archi/OneDrive/Desktop/Gensou3D/build/ucrt64-debug/backend/rhi/cmake_install.cmake",
+		"C:/Users/archi/OneDrive/Desktop/Gensou3D/build/ucrt64-debug/backend/vulkan/cmake_install.cmake",
+		"C:/Users/archi/OneDrive/Desktop/Gensou3D/build/ucrt64-debug/sandbox/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
