@@ -1,28 +1,25 @@
 #pragma once
 
+#include <vector>
 #include <cstdint>
 #include <memory>
 #include <string>
 #include <string_view>
 
+#include <gensou/rhi/Device.hpp>
+
 namespace Gensou3D {
 	class RHI {
 	public:
-		struct GPU; //Opaque handle implemented by the active backend
 
-		//Store basic information of a GPU
-		struct GPUInfo {
-			std::string deviceName;
-			uint32_t deviceID;
-			uint32_t vendorID;
-		};
+		std::vector<std::string> gpuList;
 
 		RHI();
 		~RHI();
 
 		void init(bool devMode);
-		const GPU* getGPU(std::string_view name) const;
-		const GPUInfo& getGPUInfo(const GPU* gpu) const;
+		const rhi::GPU* getGPU(std::string_view name) const;
+		const rhi::GPU::Info& getGPUInfo(const rhi::GPU* gpu) const;
 
 	private:
 		struct State;

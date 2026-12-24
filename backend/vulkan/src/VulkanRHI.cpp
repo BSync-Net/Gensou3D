@@ -11,24 +11,30 @@
 #include <VulkanInstance.hpp>
 #include <VulkanDevice.hpp>
 
-//Vulkan implemtation of GPU structure
-struct Gensou3D::RHI::GPU {
-	VkPhysicalDevice handle;
-	Gensou3D::RHI::GPUInfo info;
+// Vulkan Backend Implementation GPU
+class VulkanGPU : public Gensou3D::rhi::GPU {
+	protected:
+		VkPhysicalDevice handle;
+	public:
+		
+		VulkanGPU(VkPhysicalDevice device, Info deviceInfo)
+			: handle(device) {
+			this->info = std::move(deviceInfo);
+		}
 };
 
 //Store RHI state data
 struct Gensou3D::RHI::State {
 	Gensou3D::Vulkan::Instance instance;
-	std::vector<Gensou3D::RHI::GPU> availableGPUs;
+	std::vector<std::unique_ptr<Gensou3D::rhi::GPU>> availableGPUs;
 };
 
 namespace {
 	/**
 	 * Compile info from VkPhysicalDeviceProperties2 into GPUinfo.
 	 */
-	Gensou3D::RHI::GPUInfo compileDeviceInfo(VkPhysicalDevice device) {
-		Gensou3D::RHI::GPUInfo info{};
+	Gensou3D::rhi::GPU::Info compileDeviceInfo(VkPhysicalDevice device) {
+		Gensou3D::rhi::GPU::Info info{};
 		auto properties = Gensou3D::Vulkan::getPhysicalDeviceProperties(device);
 
 		info.deviceName = properties.properties.deviceName;
@@ -56,39 +62,44 @@ void Gensou3D::RHI::init(bool devMode) {
 	pState->instance = instance;
 
 	auto devices = Gensou3D::Vulkan::getPhysicalDevices(&instance);
+
+	// Avoid allocation issues
 	pState->availableGPUs.clear();
+	pState->availableGPUs.reserve(devices.size());
 
 	for (const auto& device : devices) {
-		GPU gpu{};
-		gpu.handle = device;
-		gpu.info = compileDeviceInfo(device);
+
+		Gensou3D::rhi::GPU::Info info = compileDeviceInfo(device);
+		gpuList.push_back(info.deviceName);
+
+		auto gpu = std::make_unique<VulkanGPU> (
+			device,
+			info
+		);
 
 		pState->availableGPUs.push_back(std::move(gpu));
 	}
 }
+
+
 
 /**
  * Find and retrive a GPU (handle + info) from Gensou3D::RHI::availableGPUs by name.
  * Returns the first matching GPU using substring search, or nullptr if none match.
  */
 
-const Gensou3D::RHI::GPU* Gensou3D::RHI::getGPU(std::string_view name) const {
+const Gensou3D::rhi::GPU* Gensou3D::RHI::getGPU(std::string_view name) const {
 	for (const auto& gpu : pState->availableGPUs) {
-		if (gpu.info.deviceName.find(name) != std::string_view::npos) {
-			return &gpu;
+		Gensou3D::rhi::GPU::Info info = gpu->getInfo();
+		if (info.deviceName.find(name) != std::string_view::npos) {
+			return gpu.get();
 		}
 	}
 	return nullptr;
 }
 
-/**
- * Retrive the device info from the given GPU.
- * Throws std::invalid_argument if `gpu` is null.
- */
-
-const Gensou3D::RHI::GPUInfo& Gensou3D::RHI::getGPUInfo(const GPU* gpu) const {
-	if (!gpu) {
-		throw std::invalid_argument("Null GPU pointer passed to getGPUInfo.");
-	}
-	return gpu->info;
+// Provide read-only access to the GPU info
+const Gensou3D::rhi::GPU::Info& Gensou3D::RHI::getGPUInfo(const Gensou3D::rhi::GPU* gpu) const {
+	return gpu->getInfo();
 }
+
