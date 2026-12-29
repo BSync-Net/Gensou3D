@@ -20,7 +20,6 @@
         "Vulkan_LIBRARY": "C:/msys64/ucrt64/lib/libvulkan-1.dll.a"
       },
       "environment": {
-        "VULKAN_SDK": "C:/VulkanSDK/1.4.363.0",
         "PATH": "C:/msys64/ucrt64/bin;$penv{PATH}"
       }
     },
