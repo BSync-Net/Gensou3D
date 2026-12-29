@@ -16,11 +16,11 @@
         "CMAKE_MAKE_PROGRAM": "C:/msys64/ucrt64/bin/ninja.exe",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
         "SDL3_DIR": "C:/msys64/ucrt64/lib/cmake/SDL3",
-        "Vulkan_INCLUDE_DIR": "C:/VulkanSDK/1.4.370.0/Include",
+        "Vulkan_INCLUDE_DIR": "$env{VULKAN_SDK}/Include",
         "Vulkan_LIBRARY": "C:/msys64/ucrt64/lib/libvulkan-1.dll.a"
       },
       "environment": {
-        "VULKAN_SDK": "C:/VulkanSDK/1.4.370.0",
+        "VULKAN_SDK": "C:/VulkanSDK/1.4.363.0",
         "PATH": "C:/msys64/ucrt64/bin;$penv{PATH}"
       }
     },
